@@ -1,0 +1,22 @@
+Audio: prueba3.wav, 29.1 s | CPU: 10 núcleos, 12 hilos | límite 30 s
+Referencia: Tres tristes tigres tragaban trigo en un trigal, la raíz cuadrada de nueve es tres, mandar un mensaje a Cacho que diga que el modelo de lenguaje funcionando perfecto, mandar un mensaje a Jaim que diga tengo listo el prototipo beta2
+
+=== Fase 2: large-v3-turbo, 10 hilos ===
+base: beam 1                    11.73 s  RTF=0.40  (+0% vs base)  WER=17.1%  OK
+    3 tristes tigres tragaban trigo en un trigal La raíz cuadrada de 9 3 Mandar un mensaje a Cacho que diga que el modelo de lenguaje está funcionando perfecto Mandar un mensaje a Jaim que diga tengo listo el prototipo beta 2
+prioridad normal                11.50 s  RTF=0.39  (-2% vs base)  WER=17.1%  OK
+    3 tristes tigres tragaban trigo en un trigal La raíz cuadrada de 9 3 Mandar un mensaje a Cacho que diga que el modelo de lenguaje está funcionando perfecto Mandar un mensaje a Jaim que diga tengo listo el prototipo beta 2
+beam 5                          12.44 s  RTF=0.43  (+6% vs base)  WER=17.1%  OK
+    3 tristes tigres tragaban trigo en un trigal La raíz cuadrada de 9 3 Mandar un mensaje a Cacho que diga que el modelo de lenguaje está funcionando perfecto Mandar un mensaje a Jaim que diga tengo listo el prototipo beta 2
+beam 10                         13.64 s  RTF=0.47  (+16% vs base)  WER=17.1%  OK
+    3 tristes tigres tragaban trigo en un trigal La raíz cuadrada de 9 3 Mandar un mensaje a Cacho que diga que el modelo de lenguaje está funcionando perfecto Mandar un mensaje a Jaim que diga tengo listo el prototipo beta 2
+beam 5 + patience 2             12.44 s  RTF=0.43  (+6% vs base)  WER=17.1%  OK
+    3 tristes tigres tragaban trigo en un trigal La raíz cuadrada de 9 3 Mandar un mensaje a Cacho que diga que el modelo de lenguaje está funcionando perfecto Mandar un mensaje a Jaim que diga tengo listo el prototipo beta 2
+beam 5 + best_of 10             12.70 s  RTF=0.44  (+8% vs base)  WER=17.1%  OK
+    3 tristes tigres tragaban trigo en un trigal La raíz cuadrada de 9 3 Mandar un mensaje a Cacho que diga que el modelo de lenguaje está funcionando perfecto Mandar un mensaje a Jaim que diga tengo listo el prototipo beta 2
+beam 5 sin VAD                  25.30 s  RTF=0.87  (+116% vs base)  WER=51.2%  OK
+    3 tristes tigres tragaban trigo en un trigal la raíz cuadrada de 9 3 mandar un mensaje a Cacho que diga que el modelo de lenguaje está funcionando perfecto mandar un mensaje a Jaim que diga tengo listo el prototipo beta 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+beam 5 + palabras con tiempo    12.93 s  RTF=0.44  (+10% vs base)  WER=17.1%  OK
+    3 tristes tigres tragaban trigo en un trigal La raíz cuadrada de 9 3 Mandar un mensaje a Cacho que diga que el modelo de lenguaje está funcionando perfecto Mandar un mensaje a Jaim que diga tengo listo el prototipo beta 2
+
+Listo.

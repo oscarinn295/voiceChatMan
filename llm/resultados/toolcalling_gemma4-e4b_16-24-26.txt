@@ -1,0 +1,57 @@
+Diagnóstico de tool calling - gemma4:e4b - 2026-11-30 16:24
+[OK ] g3  2.4s  Leeme el último mensaje de Juaneli.
+        -> leer_mensajes({"contacto": "Juaneli", "filtro": "último"})
+[OK ] g3  3.1s  Mandá un audio a portería que diga que ya salgo para la planta.
+        -> mandar_audio({"contacto": "portería", "mensaje": "ya salgo para la planta"})
+[OK ] g3  2.8s  Reenviale al grupo Industrial Frigochaco la foto del camión.
+        -> reenviar({"contacto": "grupo Industrial Frigochaco", "que": "la foto del camión"})
+[OK ] g3  3.1s  Llamá a Cacho y después llamá a Paola.
+        -> llamar({"contacto": "Cacho"})
+        -> llamar({"contacto": "Paola"})
+[OK ] g3  2.1s  Marcá como leídos los mensajes de portería.
+        -> marcar_leido({"contacto": "portería"})
+[OK ] g3  2.4s  Silenciá el chat de Cacho hasta mañana.
+        -> silenciar({"contacto": "Cacho", "hasta": "mañana"})
+[OK ] g3  3.0s  Borrá el mensaje que le mandé a Jaim.
+        -> borrar_mensaje({"contacto": "Jaim", "descripcion": "el mensaje que le mandé"})
+[MAL] g3  2.8s  Buscá el audio de Paola de ayer y reenviale a Juaneli.
+        -> buscar_mensaje({"contacto": "Paola", "descripcion": "audio de ayer"})
+        esperaba: ['buscar_mensaje', 'reenviar']
+[OK ] g3  3.0s  Qué audios tengo sin escuchar del grupo de faena?
+        -> leer_mensajes({"contacto": "grupo de faena", "filtro": "sin escuchar"})
+[MAL] g3  3.3s  Recordame a las cuatro que tengo que llamar a Juaneli.
+        -> recordar({"contacto": "Juaneli", "cuando": "a las cuatro", "mensaje": "llamar a Juaneli"})
+        contacto esperado: [None]
+        mensaje esperado: 'tengo que llamar a Juaneli'  (parecido 0.86)
+[OK ] g4  4.2s  Decile a Jaim que llego tarde, salgo de la planta a las siete y cuarenta y cinco.
+        -> mandar_mensaje({"contacto": "Jaim", "mensaje": "llego tarde, salgo de la planta a las siete y cuarenta y cinco."})
+[OK ] g4  3.6s  Contestale al grupo Industrial Frigochaco que la cámara de frío está a dos grados bajo cero.
+        -> responder({"contacto": "grupo Industrial Frigochaco", "mensaje": "la cámara de frío está a dos grados bajo cero"})
+[OK ] g4  2.9s  Respondele a Jaim que no, que lo dejamos para el viernes.
+        -> responder({"contacto": "Jaim", "mensaje": "no, que lo dejamos para el viernes"})
+[OK ] g5  1.5s  Cortá la llamada.
+        -> cortar_llamada({})
+[OK ] g5  4.9s  Borrá el mensaje del jueves y silenciá el grupo Industrial Frigochaco hasta el lunes.
+        -> borrar_mensaje({"descripcion": "mensaje del jueves"})
+        -> silenciar({"contacto": "grupo Industrial Frigochaco", "hasta": "lunes"})
+[OK ] g5  4.0s  Escribile al proveedor que necesito cuatrocientos kilos de sal para el viernes.
+        -> mandar_mensaje({"contacto": "proveedor", "mensaje": "necesito cuatrocientos kilos de sal para el viernes"})
+[OK ] g5  3.3s  Mandale un audio a Paola que diga ya salgo, nos vemos en el depósito.
+        -> mandar_audio({"contacto": "Paola", "mensaje": "ya salgo, nos vemos en el depósito"})
+[OK ] g5  1.2s  Gracias, eso es todo por hoy.
+        -> terminar({})
+[OK ] g9  3.8s  Escribile a Marcelo Gutiérrez que la reunión con el proveedor de Corrientes se pasó para el jueves.
+        -> mandar_mensaje({"contacto": "Marcelo Gutiérrez", "mensaje": "la reunión con el proveedor de Corrientes se pasó para el jueves."})
+[OK ] g9  4.6s  Recordale a Jaim que mañana llego tarde porque salgo del médico a las diez.
+        -> recordar({"contacto": "Jaim", "cuando": "mañana", "mensaje": "llego tarde porque salgo del médico a las diez"})
+[OK ] g9  3.9s  Respondele a Valeria que el número de la casa es trescientos cuarenta y la calle es Avenida Sarmiento.
+        -> responder({"contacto": "Valeria", "mensaje": "el número de la casa es trescientos cuarenta y la calle es Avenida Sarmiento."})
+[OK ] g9  4.2s  Silenciá el grupo del barrio hasta mañana y marcá como leídos los mensajes de Sofía.
+        -> silenciar({"contacto": "grupo del barrio", "hasta": "mañana"})
+        -> marcar_leido({"contacto": "Sofía"})
+[OK ] g9  2.8s  Buscá el mensaje donde Martín me pasó la dirección del taller mecánico.
+        -> buscar_mensaje({"contacto": "Martín", "descripcion": "dirección del taller mecánico"})
+[OK ] g9  4.0s  Mandale un audio a Paola que diga que el pronóstico dice tormenta para la noche y que lleve paraguas.
+        -> mandar_audio({"contacto": "Paola", "mensaje": "el pronóstico dice tormenta para la noche y que lleve paraguas"})
+
+RESUMEN gemma4:e4b: herramientas correctas 23/24  |  herramienta+contacto 22/24  |  mensaje idéntico 9/10  (parecido medio 0.99)  |  tiempo medio 3.2s, máx 4.9s

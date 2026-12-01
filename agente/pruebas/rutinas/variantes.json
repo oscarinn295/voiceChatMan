@@ -1,0 +1,5599 @@
+{
+ "descripcion": "Variantes de las rutinas centrales (agente/voz/CONTRATO_RUTINAS.md). Las corre probar_rutinas.py. Cada turno lleva lo esperado: dice_contiene (fragmentos normalizados; con * al final = prefijo de palabra: minúsculas, sin tildes ni puntuación; los números se comparan en palabras), ejecuta (mensaje exacto salvo mayúscula inicial y puntuación final; contacto = nombre o jid del contacto), accion (la última acción del turno; puede ser una lista de alternativas) y devuelve_none (empezar() tiene que devolver None). Si el turno termina en Ejecutar y el siguiente turno no es un RESULTADO, el probador manda RESULTADO ok=true solo y junta lo que devuelve en el mismo turno. {tmp} en una ruta es una carpeta temporal donde el probador crea el archivo de la grabación.",
+ "contactos": [
+  {
+   "nombre": "Juaneli",
+   "jid": "5493624000001@s.whatsapp.net",
+   "es_grupo": false,
+   "alias": []
+  },
+  {
+   "nombre": "Jaim",
+   "jid": "5493624000002@s.whatsapp.net",
+   "es_grupo": false,
+   "alias": []
+  },
+  {
+   "nombre": "Paola",
+   "jid": "5493624000003@s.whatsapp.net",
+   "es_grupo": false,
+   "alias": [
+    "Pao"
+   ]
+  },
+  {
+   "nombre": "Cacho",
+   "jid": "5493624000004@s.whatsapp.net",
+   "es_grupo": false,
+   "alias": []
+  },
+  {
+   "nombre": "Portería",
+   "jid": "5493624000005@s.whatsapp.net",
+   "es_grupo": false,
+   "alias": []
+  },
+  {
+   "nombre": "Industrial Frigochaco",
+   "jid": "120363000000000001@g.us",
+   "es_grupo": true,
+   "alias": [
+    "Frigochaco"
+   ]
+  },
+  {
+   "nombre": "Mantenimiento",
+   "jid": "120363000000000002@g.us",
+   "es_grupo": true,
+   "alias": []
+  },
+  {
+   "nombre": "Juan Pérez",
+   "jid": "5493624000006@s.whatsapp.net",
+   "es_grupo": false,
+   "alias": []
+  },
+  {
+   "nombre": "Juan Gómez",
+   "jid": "5493624000007@s.whatsapp.net",
+   "es_grupo": false,
+   "alias": []
+  }
+ ],
+ "dialogos": [
+  {
+   "id": "msg_rep_01",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Juaneli",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juaneli o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "decile que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_02",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Jaim",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Jaim o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "que revise la planilla de faena antes del mediodía",
+     "dice_contiene": [
+      "el mensaje para Jaim dice revise la planilla de faena antes del mediodía",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "confirmar",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "revise la planilla de faena antes del mediodía"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_03",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Pao es alias de Paola: el agente nombra al contacto como lo devuelve el resolver (Paola).",
+   "turnos": [
+    {
+     "usuario": "mandale un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Pao",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Paola o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "avisale que el pedido llega el viernes",
+     "dice_contiene": [
+      "el mensaje para Paola dice el pedido llega el viernes",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "dale",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "el pedido llega el viernes"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_04",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "Necesito mandar un mensaje.",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "A portería.",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Portería o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Decile que el camión de las seis ya salió.",
+     "dice_contiene": [
+      "el mensaje para Portería dice el camión de las seis ya salió",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Mandalo.",
+     "dice_contiene": [
+      "listo mensaje enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Portería",
+       "mensaje": "el camión de las seis ya salió"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_05",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "A un grupo SÍ se le puede mandar mensaje.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "al grupo Industrial Frigochaco",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Industrial Frigochaco o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "que la cámara de frío está a dos grados bajo cero",
+     "dice_contiene": [
+      "el mensaje para Industrial Frigochaco dice la cámara de frío está a dos grados bajo cero",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "okey",
+     "dice_contiene": [
+      "listo mensaje enviado a Industrial Frigochaco"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Industrial Frigochaco",
+       "mensaje": "la cámara de frío está a dos grados bajo cero"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_06",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Grupo: se puede mandar mensaje. Se saca 'que diga que' del principio.",
+   "turnos": [
+    {
+     "usuario": "mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "al grupo de mantenimiento",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Mantenimiento o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "que diga que revisen la caldera antes del mediodía",
+     "dice_contiene": [
+      "el mensaje para Mantenimiento dice revisen la caldera antes del mediodía",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "de una",
+     "dice_contiene": [
+      "listo mensaje enviado a Mantenimiento"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Mantenimiento",
+       "mensaje": "revisen la caldera antes del mediodía"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_07",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "'que diga' sin el segundo 'que'.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Cacho",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Cacho o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "que diga la factura mil novecientos doce está paga",
+     "dice_contiene": [
+      "el mensaje para Cacho dice la factura mil novecientos doce está paga",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "ok",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "la factura mil novecientos doce está paga"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_08",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Frontera: el mensaje contiene 'no' pero no es una respuesta de cancelar (no es la frase entera).",
+   "turnos": [
+    {
+     "usuario": "mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Jaim",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Jaim o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "contestale que no puedo ir",
+     "dice_contiene": [
+      "el mensaje para Jaim dice no puedo ir",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "no puedo ir"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_09",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Paola",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Paola o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "recordale que el turno de la noche empieza a las veintidós",
+     "dice_contiene": [
+      "el mensaje para Paola dice el turno de la noche empieza a las veintidós",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "enviar",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "el turno de la noche empieza a las veintidós"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_c01",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "El mensaje dictado sin palabra de orden queda igual.",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Juaneli",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juaneli o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "si",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_c02",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Frase rioplatense natural con diminutivo 'mensajito'.",
+   "turnos": [
+    {
+     "usuario": "che, mandale un mensajito a Pao",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Paola o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Decile que salgo en cinco minutos.",
+     "dice_contiene": [
+      "el mensaje para Paola dice salgo en cinco minutos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Sí.",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "salgo en cinco minutos"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_c03",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Cacho.",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Cacho o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Escribile que revise el desposte antes del mediodía.",
+     "dice_contiene": [
+      "el mensaje para Cacho dice revise el desposte antes del mediodía",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "correcto",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "revise el desposte antes del mediodía"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_c04",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Frontera: 'mandarle' (no está literal en el contrato) con contacto; se saca 'diciendo que'.",
+   "turnos": [
+    {
+     "usuario": "Quiero mandarle un mensaje a Jaim",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Jaim o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "diciendo que llego en quince minutos",
+     "dice_contiene": [
+      "el mensaje para Jaim dice llego en quince minutos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "envialo",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "llego en quince minutos"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_c05",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Frontera: palabra de orden + contacto sin mensaje: tiene que preguntar solo el mensaje.",
+   "turnos": [
+    {
+     "usuario": "Escribile a Pao.",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Paola o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "que el lunes no puedo",
+     "dice_contiene": [
+      "el mensaje para Paola dice el lunes no puedo",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "confirmo",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "el lunes no puedo"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_c06",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Grupo (guion9). Se saca 'ponele que'.",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje al grupo de mantenimiento",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Mantenimiento o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "ponele que el compresor de la cámara dos hace un ruido raro",
+     "dice_contiene": [
+      "el mensaje para Mantenimiento dice el compresor de la cámara dos hace un ruido raro",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "confirmá",
+     "dice_contiene": [
+      "listo mensaje enviado a Mantenimiento"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Mantenimiento",
+       "mensaje": "el compresor de la cámara dos hace un ruido raro"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_c07",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Se saca 'a <contacto>' si se repite al dictar (contrato).",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Juaneli",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juaneli o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Decile a Juaneli que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_rep_c08",
+   "rutina": "mandar_mensaje",
+   "tipo": "repregunta",
+   "nota": "Se repite el contacto con el alias (Pao) al dictar: también se saca.",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Pao",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Paola o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Decile a Pao que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Paola dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "dale",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_01",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Decile a Juaneli que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_02",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Juaneli que diga que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_03",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Recordale a Pao que el turno empieza a las diez",
+     "dice_contiene": [
+      "el mensaje para Paola dice el turno empieza a las diez",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "el turno empieza a las diez"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_04",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Decile a Juaneli que diga que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "dale",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_05",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion3",
+   "turnos": [
+    {
+     "usuario": "Respondele a Juaneli que llego a las ocho y media.",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego a las ocho y media",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego a las ocho y media"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_06",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion3",
+   "turnos": [
+    {
+     "usuario": "Escribile a Pao que el pedido llega el viernes.",
+     "dice_contiene": [
+      "el mensaje para Paola dice el pedido llega el viernes",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "el pedido llega el viernes"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_07",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion3",
+   "turnos": [
+    {
+     "usuario": "Escribile a Jaim que revise la planilla de faena antes del mediodía.",
+     "dice_contiene": [
+      "el mensaje para Jaim dice revise la planilla de faena antes del mediodía",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "confirmar",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "revise la planilla de faena antes del mediodía"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_08",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion3",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Pao que diga que salgo en cinco minutos.",
+     "dice_contiene": [
+      "el mensaje para Paola dice salgo en cinco minutos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "salgo en cinco minutos"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_09",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion3",
+   "turnos": [
+    {
+     "usuario": "Respondele a portería que el camión de las seis ya salió.",
+     "dice_contiene": [
+      "el mensaje para Portería dice el camión de las seis ya salió",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Portería",
+       "mensaje": "el camión de las seis ya salió"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_10",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion4. La coma y el 'a las siete' del medio no se tocan.",
+   "turnos": [
+    {
+     "usuario": "Decile a Jaim que llego tarde, salgo de la planta a las siete y cuarenta y cinco.",
+     "dice_contiene": [
+      "el mensaje para Jaim dice llego tarde, salgo de la planta a las siete y cuarenta y cinco",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "llego tarde, salgo de la planta a las siete y cuarenta y cinco"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_11",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion4",
+   "turnos": [
+    {
+     "usuario": "Avisale a portería que el camión del frigorífico trae doscientas treinta medias reses.",
+     "dice_contiene": [
+      "el mensaje para Portería dice el camión del frigorífico trae doscientas treinta medias reses",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Portería",
+       "mensaje": "el camión del frigorífico trae doscientas treinta medias reses"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_12",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion4. Grupo: sí se puede.",
+   "turnos": [
+    {
+     "usuario": "Contestale al grupo Industrial Frigochaco que la cámara de frío está a dos grados bajo cero.",
+     "dice_contiene": [
+      "el mensaje para Industrial Frigochaco dice la cámara de frío está a dos grados bajo cero",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Industrial Frigochaco"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Industrial Frigochaco",
+       "mensaje": "la cámara de frío está a dos grados bajo cero"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_13",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion5. Grupo.",
+   "turnos": [
+    {
+     "usuario": "Mandá un mensaje al grupo de mantenimiento que diga que revisen la caldera antes del mediodía.",
+     "dice_contiene": [
+      "el mensaje para Mantenimiento dice revisen la caldera antes del mediodía",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Mantenimiento"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Mantenimiento",
+       "mensaje": "revisen la caldera antes del mediodía"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_14",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion4. Frontera: el mensaje empieza con 'no': NO es cancelar; solo se saca el primer 'que'.",
+   "turnos": [
+    {
+     "usuario": "Respondele a Jaim que no, que lo dejamos para el viernes.",
+     "dice_contiene": [
+      "el mensaje para Jaim dice no, que lo dejamos para el viernes",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "no, que lo dejamos para el viernes"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_15",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion5. Frontera: el mensaje empieza con 'sí': NO confirma solo; igual hay que leerlo y pedir confirmación.",
+   "turnos": [
+    {
+     "usuario": "Contestale a Jaim que sí, que salgo en cinco minutos y llego a la planta antes de las ocho.",
+     "dice_contiene": [
+      "el mensaje para Jaim dice sí, que salgo en cinco minutos y llego a la planta antes de las ocho",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "dale",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "sí, que salgo en cinco minutos y llego a la planta antes de las ocho"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_16",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion5. El 'y que' del medio no se toca (solo se saca del PRINCIPIO).",
+   "turnos": [
+    {
+     "usuario": "Escribile a Pao que el pedido llega el miércoles y que salgo para el depósito a las nueve.",
+     "dice_contiene": [
+      "el mensaje para Paola dice el pedido llega el miércoles y que salgo para el depósito a las nueve",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "el pedido llega el miércoles y que salgo para el depósito a las nueve"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_17",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion5",
+   "turnos": [
+    {
+     "usuario": "Mandá un mensaje a Pao que diga que llego en diez minutos, salgo de la oficina recién ahora.",
+     "dice_contiene": [
+      "el mensaje para Paola dice llego en diez minutos, salgo de la oficina recién ahora",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "llego en diez minutos, salgo de la oficina recién ahora"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_18",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion5",
+   "turnos": [
+    {
+     "usuario": "Decile a Cacho que la factura mil novecientos doce está paga.",
+     "dice_contiene": [
+      "el mensaje para Cacho dice la factura mil novecientos doce está paga",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "la factura mil novecientos doce está paga"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_19",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "turnos": [
+    {
+     "usuario": "Enviale a Paola que salgo en diez minutos.",
+     "dice_contiene": [
+      "el mensaje para Paola dice salgo en diez minutos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "salgo en diez minutos"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_20",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion4. Frontera: 'al chat de portería' es el contacto Portería; 'que diga' sin segundo 'que'.",
+   "turnos": [
+    {
+     "usuario": "Mandá un mensaje al chat de portería que diga salgo en diez minutos.",
+     "dice_contiene": [
+      "el mensaje para Portería dice salgo en diez minutos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Portería",
+       "mensaje": "salgo en diez minutos"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_21",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "Palabra de orden 'ponele'.",
+   "turnos": [
+    {
+     "usuario": "Ponele a Cacho que mañana no vengo.",
+     "dice_contiene": [
+      "el mensaje para Cacho dice mañana no vengo",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "mañana no vengo"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_22",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion5",
+   "turnos": [
+    {
+     "usuario": "Avisale a Juaneli que el mecánico llega el sábado a las diez.",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice el mecánico llega el sábado a las diez",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "el mecánico llega el sábado a las diez"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_23",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "guion9",
+   "turnos": [
+    {
+     "usuario": "Recordale a Jaim que mañana llego tarde porque salgo del médico a las diez.",
+     "dice_contiene": [
+      "el mensaje para Jaim dice mañana llego tarde porque salgo del médico a las diez",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "mañana llego tarde porque salgo del médico a las diez"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_24",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "Nombre y apellido completo: no es ambiguo.",
+   "turnos": [
+    {
+     "usuario": "Escribile a Juan Pérez que la reunión con el proveedor se pasó para el jueves.",
+     "dice_contiene": [
+      "el mensaje para Juan Pérez dice la reunión con el proveedor se pasó para el jueves",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juan Pérez"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juan Pérez",
+       "mensaje": "la reunión con el proveedor se pasó para el jueves"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_dir_res_ok",
+   "rutina": "mandar_mensaje",
+   "tipo": "directa",
+   "nota": "RESULTADO ok=true explícito: después del Ejecutar la rutina espera el resultado y recién ahí dice 'Listo'.",
+   "turnos": [
+    {
+     "usuario": "Decile a Cacho que ya llegó el camión",
+     "dice_contiene": [
+      "el mensaje para Cacho dice ya llegó el camión",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "ya llegó el camión"
+      }
+     }
+    },
+    {
+     "evento": "RESULTADO",
+     "ok": true,
+     "dice_contiene": [
+      "listo mensaje enviado a cacho"
+     ],
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_can_quien",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "cancelar",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_quien_para",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "nota": "Whisper: 'Pará.' con tilde y punto.",
+   "turnos": [
+    {
+     "usuario": "Mandar un mensaje.",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Pará.",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_mensaje",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Juaneli",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juaneli o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Cancelá.",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_mensaje_mulet",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "nota": "Muletilla 'este' antes de cancelar.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Cacho",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Cacho o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Este, cancelar.",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_confirma_no",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "Decile a Jaim que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Jaim dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "no",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_confirma_nada",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "nota": "Dos palabras de cancelar juntas.",
+   "turnos": [
+    {
+     "usuario": "Escribile a Pao que el pedido llega el viernes",
+     "dice_contiene": [
+      "el mensaje para Paola dice el pedido llega el viernes",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Nada, dejá.",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_confirma_cancelar_rep",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Paola",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Paola o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "decile que salgo ahora",
+     "dice_contiene": [
+      "el mensaje para Paola dice salgo ahora",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "cancelar",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_ambiguo",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "nota": "Cancelar en la pregunta de contacto ambiguo.",
+   "turnos": [
+    {
+     "usuario": "Decile a Juan que llego tarde",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "cancelar",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_no_encontrado",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "nota": "Cancelar después de un contacto no encontrado.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Ramiro",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos",
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "olvidate",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_can_no_entendi",
+   "rutina": "mandar_mensaje",
+   "tipo": "cancelacion",
+   "nota": "Cancelar después de una confirmación no entendida.",
+   "turnos": [
+    {
+     "usuario": "Decile a Juaneli que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "qué hora es",
+     "dice_contiene": [
+      "no te entendi confirmar envio deci si o cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Deja.",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_err_noenc_1",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "nota": "Contacto no encontrado 1 vez, al segundo intento sí.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Ramiro",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos",
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Juaneli",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juaneli o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "decile que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_err_noenc_2",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "nota": "2 intentos fallidos: cancela.",
+   "turnos": [
+    {
+     "usuario": "mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Ramiro",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos",
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Pirulo",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_err_noenc_2_directa",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "nota": "El primer intento fallido viene en el pedido directo; el segundo cancela.",
+   "turnos": [
+    {
+     "usuario": "Escribile a Ramiro que llego tarde",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos",
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Pirulo",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_err_ambiguo_directa",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "nota": "Ambiguo en pedido directo: al elegir, el mensaje ya dictado se conserva (no se vuelve a preguntar).",
+   "turnos": [
+    {
+     "usuario": "Decile a Juan que llego tarde",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Juan Gómez",
+     "dice_contiene": [
+      "el mensaje para Juan Gómez dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juan Gómez"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juan Gómez",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_err_ambiguo_rep",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "nota": "Ambiguo respondido solo con el apellido.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Juan",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Pérez",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juan Pérez o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "que mañana no hay turno",
+     "dice_contiene": [
+      "el mensaje para Juan Pérez dice mañana no hay turno",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juan Pérez"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juan Pérez",
+       "mensaje": "mañana no hay turno"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_err_noentendi_1",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "turnos": [
+    {
+     "usuario": "Decile a Juaneli que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "qué hora es",
+     "dice_contiene": [
+      "no te entendi confirmar envio deci si o cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_err_noentendi_2",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "nota": "2 no entendidos y después sí. Frontera: 'no sé' y 'pará que lo pienso' tienen palabras de cancelar pero no son solo eso.",
+   "turnos": [
+    {
+     "usuario": "Avisale a Cacho que revise el desposte",
+     "dice_contiene": [
+      "el mensaje para Cacho dice revise el desposte",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "eh, no sé",
+     "dice_contiene": [
+      "no te entendi confirmar envio deci si o cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "pará que lo pienso",
+     "dice_contiene": [
+      "no te entendi confirmar envio deci si o cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "revise el desposte"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_err_noentendi_3",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "nota": "A la tercera respuesta no entendida, cancela.",
+   "turnos": [
+    {
+     "usuario": "Decile a Jaim que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Jaim dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "mañana",
+     "dice_contiene": [
+      "no te entendi confirmar envio deci si o cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "el martes",
+     "dice_contiene": [
+      "no te entendi confirmar envio deci si o cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "qué cosa",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "msg_err_resultado",
+   "rutina": "mandar_mensaje",
+   "tipo": "error",
+   "nota": "Si /ejecutar falla, la rutina dice el error.",
+   "turnos": [
+    {
+     "usuario": "Decile a Juaneli que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     }
+    },
+    {
+     "evento": "RESULTADO",
+     "ok": false,
+     "error": "WhatsApp no responde",
+     "dice_contiene": [
+      "whatsapp no responde"
+     ],
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_01",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Mayúsculas, punto final y muletilla 'Eh,'.",
+   "turnos": [
+    {
+     "usuario": "Quiero mandar un mensaje.",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Eh, a Juaneli.",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juaneli o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Decile que llego tarde.",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Sí.",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_02",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'si' sin tilde.",
+   "turnos": [
+    {
+     "usuario": "Mandar un mensaje.",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Em, a Pao.",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Paola o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Que diga que salgo en cinco.",
+     "dice_contiene": [
+      "el mensaje para Paola dice salgo en cinco",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "si",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "salgo en cinco"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_03",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Comas raras.",
+   "turnos": [
+    {
+     "usuario": "Decile, a Juaneli, que llego tarde.",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Sí.",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_04",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Coma antes de 'que diga que'.",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Cacho, que diga que revise el desposte.",
+     "dice_contiene": [
+      "el mensaje para Cacho dice revise el desposte",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Dale.",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "revise el desposte"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_05",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Coma después de la palabra de orden; 'Eh, sí.'",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Jaim.",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Jaim o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Decile, que llego en diez minutos.",
+     "dice_contiene": [
+      "el mensaje para Jaim dice llego en diez minutos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Eh, sí.",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "llego en diez minutos"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_06",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Palabra de orden 'decí'.",
+   "turnos": [
+    {
+     "usuario": "Decí a Pao que ya salgo.",
+     "dice_contiene": [
+      "el mensaje para Paola dice ya salgo",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "ya salgo"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_07",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'deci' sin tilde.",
+   "turnos": [
+    {
+     "usuario": "Deci a Juaneli que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "si",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_08",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'decirle'.",
+   "turnos": [
+    {
+     "usuario": "Decirle a Jaim que llego tarde.",
+     "dice_contiene": [
+      "el mensaje para Jaim dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Confirmar.",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_09",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'decíle' con tilde rara.",
+   "turnos": [
+    {
+     "usuario": "Decíle a Cacho que mañana no hay faena.",
+     "dice_contiene": [
+      "el mensaje para Cacho dice mañana no hay faena",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "mañana no hay faena"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_10",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'mandále' y 'mandálo'.",
+   "turnos": [
+    {
+     "usuario": "Mandále a Paola que salgo ahora.",
+     "dice_contiene": [
+      "el mensaje para Paola dice salgo ahora",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Mandálo.",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "salgo ahora"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_11",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'envíale'.",
+   "turnos": [
+    {
+     "usuario": "Envíale a Cacho que ya llegó el camión.",
+     "dice_contiene": [
+      "el mensaje para Cacho dice ya llegó el camión",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Envialo.",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "ya llegó el camión"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_12",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'enviá un mensaje ... que diga que'.",
+   "turnos": [
+    {
+     "usuario": "Enviá un mensaje a portería que diga que abran el portón.",
+     "dice_contiene": [
+      "el mensaje para Portería dice abran el portón",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "OK.",
+     "dice_contiene": [
+      "listo mensaje enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Portería",
+       "mensaje": "abran el portón"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_13",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'diciendo que'.",
+   "turnos": [
+    {
+     "usuario": "Respondele a Pao diciendo que llego a las nueve.",
+     "dice_contiene": [
+      "el mensaje para Paola dice llego a las nueve",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Okey.",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "llego a las nueve"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_14",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "'mandá un mensaje ... diciendo que'.",
+   "turnos": [
+    {
+     "usuario": "Mandá un mensaje a Juaneli diciendo que la reunión se pasó para el jueves.",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice la reunión se pasó para el jueves",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "De una.",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "la reunión se pasó para el jueves"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_15",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "guion5 con coma rara y minúscula en el nombre del grupo.",
+   "turnos": [
+    {
+     "usuario": "Escribile al grupo industrial Frigochaco, que el camión trae ciento ochenta medias reses.",
+     "dice_contiene": [
+      "el mensaje para Industrial Frigochaco dice el camión trae ciento ochenta medias reses",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Correcto.",
+     "dice_contiene": [
+      "listo mensaje enviado a Industrial Frigochaco"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Industrial Frigochaco",
+       "mensaje": "el camión trae ciento ochenta medias reses"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_16",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Pao",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Paola o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Que el pedido llega el viernes.",
+     "dice_contiene": [
+      "el mensaje para Paola dice el pedido llega el viernes",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Okey.",
+     "dice_contiene": [
+      "listo mensaje enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Paola",
+       "mensaje": "el pedido llega el viernes"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_17",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Frontera: confirmación con dos palabras de 'sí' juntas ('Sí, dale.').",
+   "turnos": [
+    {
+     "usuario": "Decile a Jaim que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Jaim dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Sí, dale.",
+     "dice_contiene": [
+      "listo mensaje enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Jaim",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_18",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Ambiguo con muletilla y punto.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un mensaje",
+     "dice_contiene": [
+      "a quien le queres mandar el mensaje"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "A Juan.",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Eh, Juan Gómez.",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juan Gómez o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "que llego tarde",
+     "dice_contiene": [
+      "el mensaje para Juan Gómez dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juan Gómez"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juan Gómez",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_19",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "turnos": [
+    {
+     "usuario": "Contestale a Cacho que mañana no vengo.",
+     "dice_contiene": [
+      "el mensaje para Cacho dice mañana no vengo",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Confirmá.",
+     "dice_contiene": [
+      "listo mensaje enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Cacho",
+       "mensaje": "mañana no vengo"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_20",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Palabra de orden + 'que diga que'.",
+   "turnos": [
+    {
+     "usuario": "Avisale a portería que diga que el camión de las siete llega con veinte minutos de retraso.",
+     "dice_contiene": [
+      "el mensaje para Portería dice el camión de las siete llega con veinte minutos de retraso",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Portería",
+       "mensaje": "el camión de las siete llega con veinte minutos de retraso"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_21",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Muletilla al principio del pedido: se ignora al reconocer la rutina.",
+   "turnos": [
+    {
+     "usuario": "Eh, decile a Juaneli que llego tarde.",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "msg_wh_22",
+   "rutina": "mandar_mensaje",
+   "tipo": "whisper",
+   "nota": "Contacto repetido con coma y 'que diga que'.",
+   "turnos": [
+    {
+     "usuario": "Mandale un mensaje a Juaneli",
+     "dice_contiene": [
+      "decime que mensaje le queres mandar a Juaneli o deci cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Decile a Juaneli, que diga que llego tarde.",
+     "dice_contiene": [
+      "el mensaje para Juaneli dice llego tarde",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo mensaje enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_mensaje",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "mensaje": "llego tarde"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_rep_01",
+   "rutina": "llamada",
+   "tipo": "repregunta",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Quiero hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Jaim",
+     "dice_contiene": [
+      "llamando a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_rep_02",
+   "rutina": "llamada",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Cacho",
+     "dice_contiene": [
+      "llamando a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Cacho"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_rep_03",
+   "rutina": "llamada",
+   "tipo": "repregunta",
+   "nota": "Alias Pao.",
+   "turnos": [
+    {
+     "usuario": "Necesito hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Pao",
+     "dice_contiene": [
+      "llamando a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Paola"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_rep_04",
+   "rutina": "llamada",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "quiero hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Juan Pérez",
+     "dice_contiene": [
+      "llamando a Juan Pérez"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Juan Pérez"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_01",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Llamá a Jaim",
+     "dice_contiene": [
+      "llamando a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_02",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Llamalo a Jaim",
+     "dice_contiene": [
+      "llamando a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_03",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Quiero llamar a Jaim",
+     "dice_contiene": [
+      "llamando a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_04",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "nota": "Rioplatense natural.",
+   "turnos": [
+    {
+     "usuario": "necesito llamar a Jaim",
+     "dice_contiene": [
+      "llamando a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_05",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "nota": "guion5",
+   "turnos": [
+    {
+     "usuario": "Llamá a Juaneli.",
+     "dice_contiene": [
+      "llamando a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Juaneli"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_06",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "turnos": [
+    {
+     "usuario": "Llamá a Cacho.",
+     "dice_contiene": [
+      "llamando a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Cacho"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_07",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "turnos": [
+    {
+     "usuario": "Che, llamá a portería.",
+     "dice_contiene": [
+      "llamando a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Portería"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_08",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "turnos": [
+    {
+     "usuario": "Quiero llamar a Paola.",
+     "dice_contiene": [
+      "llamando a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Paola"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_09",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "turnos": [
+    {
+     "usuario": "Llamá a Juan Gómez",
+     "dice_contiene": [
+      "llamando a Juan Gómez"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Juan Gómez"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_dir_10",
+   "rutina": "llamada",
+   "tipo": "directa",
+   "nota": "Alias.",
+   "turnos": [
+    {
+     "usuario": "Llamá a Pao",
+     "dice_contiene": [
+      "llamando a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Paola"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_can_quien",
+   "rutina": "llamada",
+   "tipo": "cancelacion",
+   "nota": "El contrato no fija el texto de cancelación de la llamada: se pide solo que diga algo con 'cancel...' (fragmento 'cancel*').",
+   "turnos": [
+    {
+     "usuario": "Quiero hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "cancelar",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "lla_can_quien_no",
+   "rutina": "llamada",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "No.",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "lla_can_ambiguo",
+   "rutina": "llamada",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "Llamá a Juan",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Cancelá.",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "lla_can_noenc",
+   "rutina": "llamada",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "Llamá a Ramiro",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "dejá",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "lla_err_grupo_dir",
+   "rutina": "llamada",
+   "tipo": "error",
+   "nota": "No se puede llamar a un grupo. El contrato no dice si después termina o vuelve a preguntar: se aceptan las dos.",
+   "turnos": [
+    {
+     "usuario": "Llamá al grupo de mantenimiento.",
+     "dice_contiene": [
+      "no se puede llamar a un grupo"
+     ],
+     "accion": [
+      "Fin",
+      "Escuchar"
+     ]
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "lla_err_grupo_rep",
+   "rutina": "llamada",
+   "tipo": "error",
+   "nota": "Grupo elegido en la repregunta.",
+   "turnos": [
+    {
+     "usuario": "Quiero hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "al grupo Industrial Frigochaco",
+     "dice_contiene": [
+      "no se puede llamar a un grupo"
+     ],
+     "accion": [
+      "Fin",
+      "Escuchar"
+     ]
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "lla_err_grupo_frigochaco",
+   "rutina": "llamada",
+   "tipo": "error",
+   "nota": "El alias de un grupo también es grupo.",
+   "turnos": [
+    {
+     "usuario": "Llamá a Frigochaco",
+     "dice_contiene": [
+      "no se puede llamar a un grupo"
+     ],
+     "accion": [
+      "Fin",
+      "Escuchar"
+     ]
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "lla_err_noenc_1",
+   "rutina": "llamada",
+   "tipo": "error",
+   "nota": "No encontrado 1 vez (el contrato lo define en la rutina 1; se espera lo mismo acá).",
+   "turnos": [
+    {
+     "usuario": "Llamá a Ramiro",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Jaim",
+     "dice_contiene": [
+      "llamando a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_err_noenc_2",
+   "rutina": "llamada",
+   "tipo": "error",
+   "nota": "2 intentos fallidos: cancela.",
+   "turnos": [
+    {
+     "usuario": "Quiero hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Ramiro",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Pirulo",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "lla_err_ambiguo",
+   "rutina": "llamada",
+   "tipo": "error",
+   "turnos": [
+    {
+     "usuario": "Llamá a Juan",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Juan Gómez",
+     "dice_contiene": [
+      "llamando a Juan Gómez"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Juan Gómez"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_err_resultado",
+   "rutina": "llamada",
+   "tipo": "error",
+   "nota": "La llamada falla: dice el error y termina.",
+   "turnos": [
+    {
+     "usuario": "Llamá a Jaim",
+     "dice_contiene": [
+      "llamando a jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     }
+    },
+    {
+     "evento": "RESULTADO",
+     "ok": false,
+     "error": "No se pudo conectar la llamada",
+     "dice_contiene": [
+      "no se pudo conectar la llamada"
+     ],
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_wh_01",
+   "rutina": "llamada",
+   "tipo": "whisper",
+   "nota": "Punto final.",
+   "turnos": [
+    {
+     "usuario": "Llamá a Jaim.",
+     "dice_contiene": [
+      "llamando a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_wh_02",
+   "rutina": "llamada",
+   "tipo": "whisper",
+   "nota": "Muletilla al principio.",
+   "turnos": [
+    {
+     "usuario": "Eh, llamá a Cacho.",
+     "dice_contiene": [
+      "llamando a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Cacho"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_wh_03",
+   "rutina": "llamada",
+   "tipo": "whisper",
+   "nota": "Muletilla 'este' y alias.",
+   "turnos": [
+    {
+     "usuario": "Quiero hacer una llamada.",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Este, a Pao.",
+     "dice_contiene": [
+      "llamando a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Paola"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_wh_04",
+   "rutina": "llamada",
+   "tipo": "whisper",
+   "nota": "Ejemplo de Whisper del contrato.",
+   "turnos": [
+    {
+     "usuario": "Hacer una llamada",
+     "dice_contiene": [
+      "a quien queres llamar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Eh, a Juaneli.",
+     "dice_contiene": [
+      "llamando a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Juaneli"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_wh_05",
+   "rutina": "llamada",
+   "tipo": "whisper",
+   "nota": "'Llama' sin tilde.",
+   "turnos": [
+    {
+     "usuario": "Llama a portería",
+     "dice_contiene": [
+      "llamando a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Portería"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_wh_06",
+   "rutina": "llamada",
+   "tipo": "whisper",
+   "nota": "Ambiguo respondido con muletilla y apellido.",
+   "turnos": [
+    {
+     "usuario": "Llamá a Juan.",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Eh, Pérez.",
+     "dice_contiene": [
+      "llamando a Juan Pérez"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Juan Pérez"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "lla_wh_07",
+   "rutina": "llamada",
+   "tipo": "whisper",
+   "turnos": [
+    {
+     "usuario": "Che, necesito llamar a Jaim.",
+     "dice_contiene": [
+      "llamando a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "llamar",
+      "argumentos": {
+       "contacto": "Jaim"
+      }
+     },
+     "accion": "EsperarEspacioDuranteLlamada"
+    },
+    {
+     "evento": "ESPACIO",
+     "dice_contiene": [
+      "llamada terminada"
+     ],
+     "ejecuta": {
+      "herramienta": "cortar_llamada",
+      "argumentos": {}
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_rep_01",
+   "rutina": "mandar_audio",
+   "tipo": "repregunta",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Paola",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_01.ogg",
+     "segundos": 12,
+     "dice_contiene": [
+      "audio para Paola de 12 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_01.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_rep_02",
+   "rutina": "mandar_audio",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Cacho",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Cacho",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_02.ogg",
+     "segundos": 7,
+     "dice_contiene": [
+      "audio para Cacho de 7 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "dale",
+     "dice_contiene": [
+      "listo audio enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Cacho",
+       "archivo": "{tmp}/audio_02.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_rep_03",
+   "rutina": "mandar_audio",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "Quiero mandar un audio.",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "A portería.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Portería",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_03.ogg",
+     "segundos": 5,
+     "dice_contiene": [
+      "audio para Portería de 5 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Sí.",
+     "dice_contiene": [
+      "listo audio enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Portería",
+       "archivo": "{tmp}/audio_03.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_rep_04",
+   "rutina": "mandar_audio",
+   "tipo": "repregunta",
+   "nota": "A un grupo SÍ se le puede mandar audio.",
+   "turnos": [
+    {
+     "usuario": "mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "al grupo de mantenimiento",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Mantenimiento",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_04.ogg",
+     "segundos": 20,
+     "dice_contiene": [
+      "audio para Mantenimiento de 20 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "confirmar",
+     "dice_contiene": [
+      "listo audio enviado a Mantenimiento"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Mantenimiento",
+       "archivo": "{tmp}/audio_04.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_rep_05",
+   "rutina": "mandar_audio",
+   "tipo": "repregunta",
+   "turnos": [
+    {
+     "usuario": "Necesito mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Eh, a Juaneli.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Juaneli",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_05.ogg",
+     "segundos": 9,
+     "dice_contiene": [
+      "audio para Juaneli de 9 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "si",
+     "dice_contiene": [
+      "listo audio enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "archivo": "{tmp}/audio_05.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_rep_06",
+   "rutina": "mandar_audio",
+   "tipo": "repregunta",
+   "nota": "Grupo.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "al grupo Industrial Frigochaco",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Industrial Frigochaco",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_06.ogg",
+     "segundos": 15,
+     "dice_contiene": [
+      "audio para Industrial Frigochaco de 15 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "ok",
+     "dice_contiene": [
+      "listo audio enviado a Industrial Frigochaco"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Industrial Frigochaco",
+       "archivo": "{tmp}/audio_06.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_01",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Paola",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_07.ogg",
+     "segundos": 12,
+     "dice_contiene": [
+      "audio para Paola de 12 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_07.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_02",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "nota": "Rioplatense: 'grabale'.",
+   "turnos": [
+    {
+     "usuario": "grabale un audio a Paola",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_08.ogg",
+     "segundos": 10,
+     "dice_contiene": [
+      "audio para Paola de 10 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_08.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_03",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "turnos": [
+    {
+     "usuario": "Mandá un audio a portería.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Portería",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_09.ogg",
+     "segundos": 6,
+     "dice_contiene": [
+      "audio para Portería de 6 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Portería",
+       "archivo": "{tmp}/audio_09.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_04",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "nota": "Grupo.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio al grupo Industrial Frigochaco.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Industrial Frigochaco",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_10.ogg",
+     "segundos": 30,
+     "dice_contiene": [
+      "audio para Industrial Frigochaco de 30 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Industrial Frigochaco"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Industrial Frigochaco",
+       "archivo": "{tmp}/audio_10.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_05",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "turnos": [
+    {
+     "usuario": "Che, mandale un audio a Jaim.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Jaim",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_11.ogg",
+     "segundos": 4,
+     "dice_contiene": [
+      "audio para Jaim de 4 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "mandalo",
+     "dice_contiene": [
+      "listo audio enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Jaim",
+       "archivo": "{tmp}/audio_11.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_06",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "nota": "Frontera: 'mandarle'.",
+   "turnos": [
+    {
+     "usuario": "Quiero mandarle un audio a Cacho.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Cacho",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_12.ogg",
+     "segundos": 8,
+     "dice_contiene": [
+      "audio para Cacho de 8 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Cacho",
+       "archivo": "{tmp}/audio_12.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_07",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "nota": "Alias.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Pao",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_13.ogg",
+     "segundos": 11,
+     "dice_contiene": [
+      "audio para Paola de 11 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "envialo",
+     "dice_contiene": [
+      "listo audio enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_13.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_08",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "turnos": [
+    {
+     "usuario": "Enviale un audio a Juaneli",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Juaneli",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_14.ogg",
+     "segundos": 3,
+     "dice_contiene": [
+      "audio para Juaneli de 3 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "archivo": "{tmp}/audio_14.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_09",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "nota": "Grupo.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio al grupo de mantenimiento",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Mantenimiento",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_15.ogg",
+     "segundos": 25,
+     "dice_contiene": [
+      "audio para Mantenimiento de 25 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Mantenimiento"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Mantenimiento",
+       "archivo": "{tmp}/audio_15.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_dir_res_ok",
+   "rutina": "mandar_audio",
+   "tipo": "directa",
+   "nota": "RESULTADO ok=true explícito.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Cacho",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Cacho",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_16.ogg",
+     "segundos": 6,
+     "dice_contiene": [
+      "audio para cacho de 6 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Cacho",
+       "archivo": "{tmp}/audio_16.ogg"
+      }
+     }
+    },
+    {
+     "evento": "RESULTADO",
+     "ok": true,
+     "dice_contiene": [
+      "listo audio enviado a cacho"
+     ],
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_can_quien",
+   "rutina": "mandar_audio",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "cancelar",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "aud_can_confirma",
+   "rutina": "mandar_audio",
+   "tipo": "cancelacion",
+   "nota": "Ejemplo literal del contrato.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Paola",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_17.ogg",
+     "segundos": 12,
+     "dice_contiene": [
+      "audio para paola de 12 segundos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "cancelar",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "aud_can_confirma_no",
+   "rutina": "mandar_audio",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Cacho",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Cacho",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_18.ogg",
+     "segundos": 5,
+     "dice_contiene": [
+      "audio para cacho de 5 segundos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "No.",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "aud_can_vacia_no",
+   "rutina": "mandar_audio",
+   "tipo": "cancelacion",
+   "nota": "Grabación vacía y no se repite.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Jaim",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Jaim",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_19.ogg",
+     "segundos": 0.4,
+     "dice_contiene": [
+      "la grabacion quedo vacia la repetimos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "no",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "aud_can_ambiguo",
+   "rutina": "mandar_audio",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Juan",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "cancelar",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "aud_can_olvidate",
+   "rutina": "mandar_audio",
+   "tipo": "cancelacion",
+   "turnos": [
+    {
+     "usuario": "mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Pao",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_20.ogg",
+     "segundos": 14,
+     "dice_contiene": [
+      "audio para paola de 14 segundos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Olvidate.",
+     "dice_contiene": [
+      "envio cancelado"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "aud_err_vacia_repite",
+   "rutina": "mandar_audio",
+   "tipo": "error",
+   "nota": "Grabación de menos de 1 s: se repite y se manda la SEGUNDA grabación.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Paola",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_21.ogg",
+     "segundos": 0.4,
+     "dice_contiene": [
+      "la grabacion quedo vacia la repetimos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_22.ogg",
+     "segundos": 8,
+     "dice_contiene": [
+      "audio para Paola de 8 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_22.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_err_vacia_cero",
+   "rutina": "mandar_audio",
+   "tipo": "error",
+   "nota": "Grabación de 0 s.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Cacho",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Cacho",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_23.ogg",
+     "segundos": 0,
+     "dice_contiene": [
+      "la grabacion quedo vacia la repetimos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "dale",
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_24.ogg",
+     "segundos": 6,
+     "dice_contiene": [
+      "audio para Cacho de 6 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Cacho",
+       "archivo": "{tmp}/audio_24.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_err_noenc_1",
+   "rutina": "mandar_audio",
+   "tipo": "error",
+   "nota": "No encontrado 1 vez.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Ramiro",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Paola",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_25.ogg",
+     "segundos": 12,
+     "dice_contiene": [
+      "audio para Paola de 12 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_25.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_err_noenc_2",
+   "rutina": "mandar_audio",
+   "tipo": "error",
+   "nota": "2 intentos fallidos: cancela.",
+   "turnos": [
+    {
+     "usuario": "quiero mandar un audio",
+     "dice_contiene": [
+      "a quien le queres mandar el audio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Ramiro",
+     "dice_contiene": [
+      "no encontre a Ramiro en tus contactos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "a Pirulo",
+     "dice_contiene": [
+      "cancel*"
+     ],
+     "accion": "Fin"
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "aud_err_ambiguo",
+   "rutina": "mandar_audio",
+   "tipo": "error",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Juan",
+     "dice_contiene": [
+      "a cual juan perez o juan gomez"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Juan Pérez",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Juan Pérez",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_26.ogg",
+     "segundos": 10,
+     "dice_contiene": [
+      "audio para Juan Pérez de 10 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a Juan Pérez"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Juan Pérez",
+       "archivo": "{tmp}/audio_26.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_err_noentendi",
+   "rutina": "mandar_audio",
+   "tipo": "error",
+   "nota": "Confirmación no entendida en el audio: mismo texto que en el mensaje.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Paola",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_27.ogg",
+     "segundos": 12,
+     "dice_contiene": [
+      "audio para paola de 12 segundos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "cuánto dura",
+     "dice_contiene": [
+      "no te entendi confirmar envio deci si o cancelar"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "dice_contiene": [
+      "listo audio enviado a paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_27.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_err_resultado",
+   "rutina": "mandar_audio",
+   "tipo": "error",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Jaim",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Jaim",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_28.ogg",
+     "segundos": 9,
+     "dice_contiene": [
+      "audio para jaim de 9 segundos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "sí",
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Jaim",
+       "archivo": "{tmp}/audio_28.ogg"
+      }
+     }
+    },
+    {
+     "evento": "RESULTADO",
+     "ok": false,
+     "error": "El archivo es muy grande",
+     "dice_contiene": [
+      "el archivo es muy grande"
+     ],
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_wh_01",
+   "rutina": "mandar_audio",
+   "tipo": "whisper",
+   "nota": "Mayúscula y punto.",
+   "turnos": [
+    {
+     "usuario": "Grabale un audio a Paola.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_29.ogg",
+     "segundos": 12,
+     "dice_contiene": [
+      "audio para Paola de 12 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Sí.",
+     "dice_contiene": [
+      "listo audio enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_29.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_wh_02",
+   "rutina": "mandar_audio",
+   "tipo": "whisper",
+   "nota": "Coma rara y alias.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio, a Pao.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Paola",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_30.ogg",
+     "segundos": 7,
+     "dice_contiene": [
+      "audio para Paola de 7 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Okey.",
+     "dice_contiene": [
+      "listo audio enviado a Paola"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Paola",
+       "archivo": "{tmp}/audio_30.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_wh_03",
+   "rutina": "mandar_audio",
+   "tipo": "whisper",
+   "turnos": [
+    {
+     "usuario": "Mandá un audio a Jaim.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Jaim",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_31.ogg",
+     "segundos": 5,
+     "dice_contiene": [
+      "audio para Jaim de 5 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "De una.",
+     "dice_contiene": [
+      "listo audio enviado a Jaim"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Jaim",
+       "archivo": "{tmp}/audio_31.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_wh_04",
+   "rutina": "mandar_audio",
+   "tipo": "whisper",
+   "nota": "Muletillas.",
+   "turnos": [
+    {
+     "usuario": "Eh, mandale un audio a Cacho.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Cacho",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_32.ogg",
+     "segundos": 13,
+     "dice_contiene": [
+      "audio para Cacho de 13 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Eh, sí.",
+     "dice_contiene": [
+      "listo audio enviado a Cacho"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Cacho",
+       "archivo": "{tmp}/audio_32.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_wh_05",
+   "rutina": "mandar_audio",
+   "tipo": "whisper",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a portería",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Portería",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_33.ogg",
+     "segundos": 4,
+     "dice_contiene": [
+      "audio para Portería de 4 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Correcto.",
+     "dice_contiene": [
+      "listo audio enviado a Portería"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Portería",
+       "archivo": "{tmp}/audio_33.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "aud_wh_vacia",
+   "rutina": "mandar_audio",
+   "tipo": "whisper",
+   "nota": "Grabación de 0,8 s con 'Sí.' de Whisper.",
+   "turnos": [
+    {
+     "usuario": "Mandale un audio a Juaneli.",
+     "dice_contiene": [
+      "iniciando grabacion de audio para Juaneli",
+      "apreta espacio para terminar"
+     ],
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_34.ogg",
+     "segundos": 0.8,
+     "dice_contiene": [
+      "la grabacion quedo vacia la repetimos"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Sí.",
+     "accion": "GrabarHastaEspacio"
+    },
+    {
+     "evento": "GRABACION_LISTA",
+     "ruta": "{tmp}/audio_35.ogg",
+     "segundos": 10,
+     "dice_contiene": [
+      "audio para Juaneli de 10 segundos",
+      "confirmar envio"
+     ],
+     "accion": "Escuchar"
+    },
+    {
+     "usuario": "Sí.",
+     "dice_contiene": [
+      "listo audio enviado a Juaneli"
+     ],
+     "ejecuta": {
+      "herramienta": "mandar_audio",
+      "argumentos": {
+       "contacto": "Juaneli",
+       "archivo": "{tmp}/audio_35.ogg"
+      }
+     },
+     "accion": "Fin"
+    }
+   ]
+  },
+  {
+   "id": "no_01",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion3: leer mensajes.",
+   "turnos": [
+    {
+     "usuario": "Leeme el último mensaje de Juaneli.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_02",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion5: leer mensajes.",
+   "turnos": [
+    {
+     "usuario": "Leeme los mensajes nuevos de portería.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_03",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "Últimos mensajes.",
+   "turnos": [
+    {
+     "usuario": "Mostrame los últimos mensajes.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_04",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion4: reproducir audio.",
+   "turnos": [
+    {
+     "usuario": "Leeme el último audio del grupo de mantenimiento.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_05",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "Reproducir audio.",
+   "turnos": [
+    {
+     "usuario": "Reproducí el último audio de Paola.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_06",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion3: listar audios.",
+   "turnos": [
+    {
+     "usuario": "Qué audios tengo sin escuchar del grupo de faena?",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_07",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion5. Frontera: tiene 'audio' y 'mandó' pero es pedir un audio.",
+   "turnos": [
+    {
+     "usuario": "Pasame el último audio que me mandó Cacho.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_08",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion4. Frontera: 'audio' + 'mandé'.",
+   "turnos": [
+    {
+     "usuario": "Pasame el audio que le mandé al proveedor.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_09",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion9: buscar.",
+   "turnos": [
+    {
+     "usuario": "Buscá el mensaje donde Martín me pasó la dirección del taller mecánico.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_10",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion3: buscar y reenviar.",
+   "turnos": [
+    {
+     "usuario": "Buscá el audio de Paola de ayer y reenviale a Juaneli.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_11",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion3. Frontera: 'reenviale' contiene 'enviale' pero es reenviar.",
+   "turnos": [
+    {
+     "usuario": "Reenviale al grupo Industrial Frigochaco la foto del camión.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_12",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion4. Frontera: 'reenviale'.",
+   "turnos": [
+    {
+     "usuario": "Reenviale a Paola la planilla de faena del lunes.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_13",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion3: marcar leído.",
+   "turnos": [
+    {
+     "usuario": "Marcá como leídos los mensajes de portería.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_14",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion3. Frontera: 'mensaje' + 'mandé a Jaim' pero es borrar.",
+   "turnos": [
+    {
+     "usuario": "Borrá el mensaje que le mandé a Jaim.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_15",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion5. Frontera: borrar audio.",
+   "turnos": [
+    {
+     "usuario": "Borrá el último audio que le mandé a portería.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_16",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion3: silenciar.",
+   "turnos": [
+    {
+     "usuario": "Silenciá el chat de Cacho hasta mañana.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_17",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion4. Frontera: 'mandó'.",
+   "turnos": [
+    {
+     "usuario": "Fijate si Pao me mandó el remito de la factura mil quinientos dos.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_18",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion5. Frontera: 'contestó' no es 'contestale'.",
+   "turnos": [
+    {
+     "usuario": "Fijate qué me contestó Juaneli sobre el remito.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_19",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion3. Frontera: es un recordatorio para mí ('recordame', no 'recordale') aunque diga 'llamar a Juaneli'.",
+   "turnos": [
+    {
+     "usuario": "Recordame a las cuatro que tengo que llamar a Juaneli.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_20",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion5. Frontera: recordatorio.",
+   "turnos": [
+    {
+     "usuario": "Recordame mañana a las siete menos cuarto que tengo que llamar al frigorífico.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_21",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion5/guion9: despedida.",
+   "turnos": [
+    {
+     "usuario": "Gracias, eso es todo por hoy.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_22",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion9: nota personal.",
+   "turnos": [
+    {
+     "usuario": "Ahora te dicto una nota para mí.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_23",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion5. Frontera: cortar fuera de una llamada en curso no arranca ninguna rutina.",
+   "turnos": [
+    {
+     "usuario": "Cortá la llamada.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  },
+  {
+   "id": "no_24",
+   "rutina": "no_es_rutina",
+   "tipo": "directa",
+   "nota": "guion9: leer mensajes.",
+   "turnos": [
+    {
+     "usuario": "Leeme los mensajes que llegaron esta mañana.",
+     "devuelve_none": true
+    }
+   ],
+   "no_ejecuta": true
+  }
+ ]
+}

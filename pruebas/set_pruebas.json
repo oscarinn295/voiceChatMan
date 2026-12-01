@@ -1,0 +1,13 @@
+{
+  "_ayuda": "Grabaciones y guiones que usa pruebas\\ablacion2.py. Para sumar uno nuevo, agregar una línea. 'grupo': 'microfono' (grabado con el micrófono de la PC) o 'control' (video, otra voz). 'uso': 'ajuste' (de este audio salieron estilo/hotwords/correcciones: puede estar 'aprendido') o 'validacion' (NUNCA se usó para ajustar nada). REGLA CONTRA EL SESGO: un cambio solo se acepta si mejora (o no empeora) la VALIDACIÓN, no solo el ajuste; y lo que se ajuste mirando un guion de validación, lo pasa a 'ajuste'. Rutas relativas a la carpeta linkgestion. Solo guiones confiables (3 en adelante).",
+  "pruebas": [
+    {"audio": "2026-11-29/20-31-07.wav", "guion": "guion3.txt", "grupo": "microfono", "uso": "ajuste", "nota": "grabado antes del arreglo del micrófono abierto: 'Leeme' inicial perdido. Micrófono al 98% (satura)"},
+    {"audio": "2026-11-29/21-01-36.wav", "guion": "guion4.txt", "grupo": "microfono", "uso": "ajuste", "nota": "micrófono al 98% (satura)"},
+    {"audio": "2026-11-29/22-12-06.wav", "guion": "guion5.txt", "grupo": "microfono", "uso": "ajuste", "nota": "micrófono al 98% (satura)"},
+    {"audio": "2026-11-30/07-44-54.wav", "guion": "guion9.txt", "grupo": "microfono", "uso": "validacion", "nota": "contexto variado (notas, compras, familia), nombres fuera de los hotwords. Micrófono en 75%: sin saturación"},
+    {"audio": "guion6.wav", "guion": "guion6.txt", "grupo": "control", "uso": "validacion", "nota": "YouTube jbR9UMf31Yo 0:00-0:15"},
+    {"audio": "guion7.wav", "guion": "guion7.txt", "grupo": "control", "uso": "validacion", "nota": "YouTube iL25XEsongo 0:00-0:25"},
+    {"audio": "guion8.wav", "guion": "guion8.txt", "grupo": "control", "uso": "validacion", "nota": "YouTube Qq5q3ZP6fLo 0:00-0:29"},
+    {"audio": "guion10.wav", "guion": "guion10.txt", "grupo": "control", "uso": "validacion", "nota": "YouTube PgGsjXYwNdE 0:00-0:33. Audio de banda angosta (casi nada arriba de ~3 kHz)"}
+  ]
+}

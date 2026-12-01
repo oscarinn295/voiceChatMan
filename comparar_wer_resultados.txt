@@ -1,0 +1,6 @@
+Audio: 2026-11-29\20-31-07.wav | Guion: guion3.txt
+
+base: prompt + correcciones       48.3 s  WER= 6.5%
+    faltan: ['leeme', 'escribile']
+    sobran: ['escribir', 'que', 'audios', 'tengo', 'que', 'llamar', 'a', 'juaneli']
+    texto:  El último mensaje de Juaneli. Respondele que llegó a las 8 y media. Mandá un audio a portería que diga ya salgo para la planta. Escribile a Pao que el pedido llega el viernes. Reenviale al grupo industrial Frigochaco la foto del camión. Llamá a Cacho y después llamá a Paola. Marca como leídos los mensajes de portería. Escribir a Jaim que revise la planilla de Faena antes del mediodía. Buscá el audio de Paola de ayer y reenviale a Juaneli. Silencia el chat de Cacho hasta mañana. Mandale un mensaje a Pao que diga salgo en 5 minutos. Borrá el mensaje que le mandé a Jaim. Respondele a portería que el camión de las 6 ya salió. ¿Qué audios tengo sin escuchar del grupo de Faena? Recordame a las 4 que tengo que llamar a Juaneli. ¿Qué audios tengo que llamar a Juaneli.

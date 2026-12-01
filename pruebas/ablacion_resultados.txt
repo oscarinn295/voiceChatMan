@@ -1,0 +1,11 @@
+configuración                               MIC err/pal    WER |  CONTROL    WER | pal.prompt    resto | inventos
+base (todo como hoy, sin correcciones)        10/723      1.4% |   3/167    1.8% |   6/158     4/565   |   0   (guion3.txt:3 guion4.txt:1 guion5.txt:6 guion6.txt:2 guion7.txt:0 guion8.txt:1; 213 s)
+sin estilo                                    28/723      3.9% |   3/167    1.8% |  18/158     9/565   |   1   (guion3.txt:8 guion4.txt:2 guion5.txt:18 guion6.txt:1 guion7.txt:1 guion8.txt:1; 206 s)
+estilo PLACEBO                                23/723      3.2% |   5/167    3.0% |  16/158     6/565   |   1   (guion3.txt:4 guion4.txt:4 guion5.txt:15 guion6.txt:2 guion7.txt:2 guion8.txt:1; 210 s)
+estilo nuevo (guiones 3+)                     14/723      1.9% |   3/167    1.8% |  10/158     4/565   |   0   (guion3.txt:4 guion4.txt:2 guion5.txt:8 guion6.txt:2 guion7.txt:0 guion8.txt:1; 209 s)
+sin hotwords                                  28/723      3.9% |   5/167    3.0% |  20/158     4/565   |   4   (guion3.txt:7 guion4.txt:4 guion5.txt:17 guion6.txt:2 guion7.txt:2 guion8.txt:1; 209 s)
+hotwords sin 'rubro'                          14/723      1.9% |   5/167    3.0% |   9/158     5/565   |   0   (guion3.txt:3 guion4.txt:2 guion5.txt:9 guion6.txt:2 guion7.txt:2 guion8.txt:1; 211 s)
+hotwords PLACEBO                              31/723      4.3% |   4/167    2.4% |  22/158     5/565   |   4   (guion3.txt:7 guion4.txt:6 guion5.txt:18 guion6.txt:2 guion7.txt:1 guion8.txt:1; 212 s)
+sin contexto entre ventanas                    9/723      1.2% |   3/167    1.8% |   4/158     5/565   |   0   (guion3.txt:2 guion4.txt:2 guion5.txt:5 guion6.txt:2 guion7.txt:0 guion8.txt:1; 204 s)
+sin estilo ni hotwords (modelo pelado)        64/723      8.9% |   3/167    1.8% |  44/158     7/565   |  13   (guion3.txt:18 guion4.txt:13 guion5.txt:33 guion6.txt:2 guion7.txt:0 guion8.txt:1; 203 s)
+base + correcciones                            8/723      1.1% |   3/167    1.8% |   4/158     4/565   |   0   (guion3.txt:1 guion4.txt:1 guion5.txt:6 guion6.txt:2 guion7.txt:0 guion8.txt:1; 214 s)

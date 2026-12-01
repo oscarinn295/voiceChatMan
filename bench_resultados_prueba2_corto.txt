@@ -1,0 +1,36 @@
+Audio de prueba: 6.1 s | CPU: 10 núcleos, 12 hilos
+
+=== Fase 1: large-v3-turbo, beam 1, variando hilos ===
+Más rápido: 10 hilos
+
+=== Fase 2: modelos x beam_size, con 10 hilos ===
+
+small  (carga 9.9 s, RAM del proceso 0.4 GB)
+  beam=1    2.91 s  RTF=0.48
+    Vanda el mensaje a Madalic Hola como estas
+  beam=5    3.03 s  RTF=0.50
+    Vanda el mensaje a Malik Hola como estas
+
+medium  (carga 6.6 s, RAM del proceso 1.0 GB)
+  beam=1    7.65 s  RTF=1.26
+    Mendar mensaje a Madalí. Hola, ¿cómo estás?
+  beam=5    7.92 s  RTF=1.30
+    Mendar mensaje a Madalí. Hola, ¿cómo estás?
+
+large-v3-turbo  (carga 7.5 s, RAM del proceso 1.1 GB)
+  beam=1   11.12 s  RTF=1.83
+    Mandar mensaje a Madalí. Hola, ¿cómo estás?
+  beam=5   11.50 s  RTF=1.89
+    Mandar mensaje a Madalí. Hola, ¿cómo estás?
+
+large-v3  (carga 18.5 s, RAM del proceso 1.8 GB)
+  beam=1   13.32 s  RTF=2.19
+    Mandar mensaje a Madaly. Hola, ¿cómo estás?
+  beam=5   13.81 s  RTF=2.27
+    Mandar mensaje a Madalí. Hola, ¿cómo estás?
+
+=== Fase 3: large-v3-turbo batched (batch_size=8), 10 hilos ===
+  batched beam=1   11.00 s  RTF=1.81
+    Mandar mensaje a Madalí. Hola, ¿cómo estás?
+
+Listo.

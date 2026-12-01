@@ -1,0 +1,12 @@
+{
+  "_ayuda": "Correcciones que se aplican al texto después de transcribir. Cada una: 'id' (nombre corto), 'grupo' (para probarlas por grupos en pruebas\\ablacion2.py), 'buscar' es una expresión regular (regex) y 'reemplazar' el texto nuevo. Solo errores que Whisper repite SIEMPRE igual (sobre todo voseo neutralizado). No agregar palabras reales que puedan aparecer en un mensaje (como 'llevo' o 'salvo'). Las claves que empiezan con _ se ignoran. Antes de dejar una regla, correr pruebas\\ablacion2.py: muestra en cuántos lugares arregla y en cuántos rompe.",
+  "_fuentes": "Solo se sacan reglas de los guiones 3 en adelante (leídos al 100%): guion 3 (20-31-07), guion 4 (21-01-36), guion 5 (22-12-06), y los fragmentos de video 6, 7 y 8. Todo lo que salió del guion 2 para atrás se descartó (decisión del 2026-11-29): 'Llamada + nombre', 'mandó un', 'escríbela a', 'escribí a la', 'como he leído'. También se sacó 'que diga que -> que diga': el 'que' sí se dijo. El 2026-11-30 se sacó 'me_mando' ('me mandá' -> 'me mandó'): en la batería no hizo nada en ningún guion. Batería: 'leeme' ayuda en validación; 'reenviale' solo en ajuste (sin confirmar todavía).",
+  "correcciones": [
+    {"id": "reenviale", "grupo": "voseo",
+     "buscar": "\\breenviarle (?=(a|al)\\b)", "reemplazar": "reenviale ",
+     "_nota": "Reenviale a X / al grupo -> 'reenviarle a X / al grupo' (guiones 3 y 5, siempre igual). Solo si sigue 'a' o 'al', para no tocar 'hay que reenviarle el mail'"},
+    {"id": "leeme", "grupo": "voseo",
+     "buscar": "\\bleenme\\b", "reemplazar": "leeme",
+     "_nota": "Leeme -> 'Leenme' (guion 4). 'Leenme' no es una palabra que se use"}
+  ]
+}

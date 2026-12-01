@@ -1,0 +1,94 @@
+﻿2026-11-30 09:50:08  ===== batería de transcripción: inicio =====
+2026-11-30 09:50:12  Ablación 2 - 2026-11-30 09:50
+2026-11-30 09:50:12    AJUSTE    : guion3.txt, guion4.txt, guion5.txt
+2026-11-30 09:50:12    VALID-MIC : guion9.txt
+2026-11-30 09:50:12    CONTROL   : guion6.txt, guion7.txt, guion8.txt, guion10.txt
+2026-11-30 09:50:12  Reglas: reenviale[voseo], leeme[voseo], me_mando[exceso_de_voseo]
+2026-11-30 09:50:12  REGLA: se acepta un cambio solo si mejora (o no empeora) VALID-MIC y CONTROL.
+2026-11-30 09:50:12  
+2026-11-30 09:50:12  === PARTE 1: MODELO (sin correcciones). Cada fila cambia UNA cosa respecto de la base ===
+2026-11-30 09:50:12  configuración                                 AJUSTE |       VALID-MIC |         CONTROL | por guion
+2026-11-30 09:53:14  ===== batería de transcripción: inicio =====
+2026-11-30 09:53:17  Ablación 2 - 2026-11-30 09:53
+2026-11-30 09:53:17    AJUSTE    : guion3.txt, guion4.txt, guion5.txt
+2026-11-30 09:53:17    VALID-MIC : guion9.txt
+2026-11-30 09:53:17    CONTROL   : guion6.txt, guion7.txt, guion8.txt, guion10.txt
+2026-11-30 09:53:17  Reglas: reenviale[voseo], leeme[voseo], me_mando[exceso_de_voseo]
+2026-11-30 09:53:17  REGLA: se acepta un cambio solo si mejora (o no empeora) VALID-MIC y CONTROL.
+2026-11-30 09:53:17  
+2026-11-30 09:53:17  === PARTE 1: MODELO (sin correcciones). Cada fila cambia UNA cosa respecto de la base ===
+2026-11-30 09:53:17  configuración                                 AJUSTE |       VALID-MIC |         CONTROL | por guion
+2026-11-30 09:57:45  base                                  10/723   1.4% |  14/383   3.7% |   8/236   3.4% | g3:3 g4:1 g5:6 g9:14 g6:2 g7:0 g8:1 g10:5  (268 s)
+2026-11-30 10:03:04  sin estilo                            28/723   3.9% |  17/383   4.4% |   7/236   3.0% | g3:8 g4:2 g5:18 g9:17 g6:1 g7:1 g8:1 g10:4  (318 s)
+2026-11-30 10:08:32  estilo PLACEBO                        23/723   3.2% |  21/383   5.5% |   9/236   3.8% | g3:4 g4:4 g5:15 g9:21 g6:2 g7:2 g8:1 g10:4  (328 s)
+2026-11-30 10:13:49  sin contexto                           9/723   1.2% |  11/383   2.9% |   7/236   3.0% | g3:2 g4:2 g5:5 g9:11 g6:2 g7:0 g8:1 g10:4  (317 s)
+2026-11-30 10:19:16  sin hotwords                          28/723   3.9% |  16/383   4.2% |   9/236   3.8% | g3:7 g4:4 g5:17 g9:16 g6:2 g7:2 g8:1 g10:4  (327 s)
+2026-11-30 10:24:55  hotwords PLACEBO                      31/723   4.3% |  18/383   4.7% |   8/236   3.4% | g3:7 g4:6 g5:18 g9:18 g6:2 g7:1 g8:1 g10:4  (339 s)
+2026-11-30 10:30:11  pelado (sin estilo ni hotwords)       64/723   8.9% |  26/383   6.8% |   8/236   3.4% | g3:18 g4:13 g5:33 g9:26 g6:2 g7:0 g8:1 g10:5  (316 s)
+2026-11-30 10:32:46  [relevo] relevo activo: espero a que la batería actual termine o se corte
+2026-11-30 10:35:54  con normalización de volumen          13/723   1.8% |  15/383   3.9% |   7/236   3.0% | g3:3 g4:1 g5:9 g9:15 g6:2 g7:1 g8:1 g10:3  (343 s)
+2026-11-30 10:41:24  hotwords sin 'contactos'              22/723   3.0% |  16/383   4.2% |   8/236   3.4% | g3:5 g4:3 g5:14 g9:16 g6:2 g7:2 g8:1 g10:3  (330 s)
+2026-11-30 10:46:54  hotwords sin 'grupos'                 19/723   2.6% |  16/383   4.2% |   9/236   3.8% | g3:5 g4:3 g5:11 g9:16 g6:2 g7:2 g8:1 g10:4  (330 s)
+2026-11-30 10:52:25  hotwords sin 'lugares'                12/723   1.7% |  14/383   3.7% |   9/236   3.8% | g3:3 g4:1 g5:8 g9:14 g6:2 g7:2 g8:1 g10:4  (332 s)
+2026-11-30 10:57:37  [relevo] la batería se cortó antes de terminar: la retomo (usa la caché)
+2026-11-30 10:57:38  ===== batería de transcripción: inicio =====
+2026-11-30 10:57:42  Ablaci├│n 2 - 2026-11-30 10:57
+2026-11-30 10:57:42    AJUSTE    : guion3.txt, guion4.txt, guion5.txt
+2026-11-30 10:57:42    VALID-MIC : guion9.txt
+2026-11-30 10:57:42    CONTROL   : guion6.txt, guion7.txt, guion8.txt, guion10.txt
+2026-11-30 10:57:42  Reglas: reenviale[voseo], leeme[voseo], me_mando[exceso_de_voseo]
+2026-11-30 10:57:42  REGLA: se acepta un cambio solo si mejora (o no empeora) VALID-MIC y CONTROL.
+2026-11-30 10:57:42  
+2026-11-30 10:57:42  === PARTE 1: MODELO (sin correcciones). Cada fila cambia UNA cosa respecto de la base ===
+2026-11-30 10:57:42  configuraci├│n                                 AJUSTE |       VALID-MIC |         CONTROL | por guion
+2026-11-30 10:57:42  base                                  10/723   1.4% |  14/383   3.7% |   8/236   3.4% | g3:3 g4:1 g5:6 g9:14 g6:2 g7:0 g8:1 g10:5  (0 s)
+2026-11-30 10:57:42  sin estilo                            28/723   3.9% |  17/383   4.4% |   7/236   3.0% | g3:8 g4:2 g5:18 g9:17 g6:1 g7:1 g8:1 g10:4  (0 s)
+2026-11-30 10:57:42  estilo PLACEBO                        23/723   3.2% |  21/383   5.5% |   9/236   3.8% | g3:4 g4:4 g5:15 g9:21 g6:2 g7:2 g8:1 g10:4  (0 s)
+2026-11-30 10:57:42  sin contexto                           9/723   1.2% |  11/383   2.9% |   7/236   3.0% | g3:2 g4:2 g5:5 g9:11 g6:2 g7:0 g8:1 g10:4  (0 s)
+2026-11-30 10:57:42  sin hotwords                          28/723   3.9% |  16/383   4.2% |   9/236   3.8% | g3:7 g4:4 g5:17 g9:16 g6:2 g7:2 g8:1 g10:4  (0 s)
+2026-11-30 10:57:42  hotwords PLACEBO                      31/723   4.3% |  18/383   4.7% |   8/236   3.4% | g3:7 g4:6 g5:18 g9:18 g6:2 g7:1 g8:1 g10:4  (0 s)
+2026-11-30 10:57:42  pelado (sin estilo ni hotwords)       64/723   8.9% |  26/383   6.8% |   8/236   3.4% | g3:18 g4:13 g5:33 g9:26 g6:2 g7:0 g8:1 g10:5  (0 s)
+2026-11-30 10:57:42  con normalizaci├│n de volumen          13/723   1.8% |  15/383   3.9% |   7/236   3.0% | g3:3 g4:1 g5:9 g9:15 g6:2 g7:1 g8:1 g10:3  (0 s)
+2026-11-30 10:57:42  hotwords sin 'contactos'              22/723   3.0% |  16/383   4.2% |   8/236   3.4% | g3:5 g4:3 g5:14 g9:16 g6:2 g7:2 g8:1 g10:3  (0 s)
+2026-11-30 10:57:42  hotwords sin 'grupos'                 19/723   2.6% |  16/383   4.2% |   9/236   3.8% | g3:5 g4:3 g5:11 g9:16 g6:2 g7:2 g8:1 g10:4  (0 s)
+2026-11-30 10:57:42  hotwords sin 'lugares'                12/723   1.7% |  14/383   3.7% |   9/236   3.8% | g3:3 g4:1 g5:8 g9:14 g6:2 g7:2 g8:1 g10:4  (0 s)
+2026-11-30 10:59:05  hotwords sin 'comandos'               11/723   1.5% |  16/383   4.2% |  10/236   4.2% | g3:3 g4:1 g5:7 g9:16 g6:2 g7:2 g8:1 g10:5  (83 s)
+2026-11-30 11:05:16  hotwords sin 'rubro'                  14/723   1.9% |  14/383   3.7% |   9/236   3.8% | g3:3 g4:2 g5:9 g9:14 g6:2 g7:2 g8:1 g10:4  (371 s)
+2026-11-30 11:05:16  
+2026-11-30 11:05:16  === PARTE 2: CORRECCIONES sobre la base ===
+2026-11-30 11:05:16  combinaci├│n de reglas                         AJUSTE |       VALID-MIC |         CONTROL
+2026-11-30 11:05:16  reenviale + leeme                      8/723   1.1% |  13/383   3.4% |   8/236   3.4%
+2026-11-30 11:05:16  reenviale + leeme + me_mando           8/723   1.1% |  13/383   3.4% |   8/236   3.4%
+2026-11-30 11:05:16  leeme                                 10/723   1.4% |  13/383   3.4% |   8/236   3.4%
+2026-11-30 11:05:16  leeme + me_mando                      10/723   1.4% |  13/383   3.4% |   8/236   3.4%
+2026-11-30 11:05:16  reenviale                              8/723   1.1% |  14/383   3.7% |   8/236   3.4%
+2026-11-30 11:05:16  reenviale + me_mando                   8/723   1.1% |  14/383   3.7% |   8/236   3.4%
+2026-11-30 11:05:16  (ninguna)                             10/723   1.4% |  14/383   3.7% |   8/236   3.4%
+2026-11-30 11:05:16  me_mando                              10/723   1.4% |  14/383   3.7% |   8/236   3.4%
+2026-11-30 11:05:16  -> Mejor por VALIDACI├ôN (si empata: menos errores de ajuste y menos reglas): reenviale + leeme
+2026-11-30 11:05:16  
+2026-11-30 11:05:16  Cada regla por separado (errores que arregla - que agrega, por guion):
+2026-11-30 11:05:16    reenviale    [voseo]  ajuste +2  validaci├│n +0  guion3:+2  ~ solo ayuda en AJUSTE (posible sesgo: falta confirmar con guiones nuevos)
+2026-11-30 11:05:16    leeme        [voseo]  ajuste +0  validaci├│n +1  guion9:+1  Ô£ô ayuda en VALIDACI├ôN
+2026-11-30 11:05:16    me_mando     [exceso_de_voseo]  ajuste +0  validaci├│n +0  (sin efecto)  ┬À no hace nada (┬┐innecesaria?)
+2026-11-30 11:05:16  
+2026-11-30 11:05:16  === PARTE 3: CONFIANZA. Descartar palabras en las que el modelo dud├│ ===
+2026-11-30 11:05:16  umbral (se descarta si confianza <)           AJUSTE |       VALID-MIC |         CONTROL
+2026-11-30 11:05:16  (no descartar nada)                   10/723   1.4% |  14/383   3.7% |   8/236   3.4%
+2026-11-30 11:05:16  < 0.02 (0 palabras)                   10/723   1.4% |  14/383   3.7% |   8/236   3.4%
+2026-11-30 11:05:16  < 0.05 (0 palabras)                   10/723   1.4% |  14/383   3.7% |   8/236   3.4%
+2026-11-30 11:05:17  < 0.1 (0 palabras)                    10/723   1.4% |  14/383   3.7% |   8/236   3.4%
+2026-11-30 11:05:17  < 0.2 (4 palabras)                    10/723   1.4% |  18/383   4.7% |   8/236   3.4%
+2026-11-30 11:05:17  
+2026-11-30 11:05:17  === PARTE 4: ROBUSTEZ A DISTINTAS VOCES (grabaciones VALID-MIC, simuladas) ===
+2026-11-30 11:05:17  condici├│n                              sin normalizar |  con normalizaci├│n
+2026-11-30 11:05:17  voz original (+0 dB)                    14/383   3.7% |      15/383   3.9%
+2026-11-30 11:08:21  voz muy baja (-12 dB)                   13/383   3.4% |      14/383   3.7%
+2026-11-30 11:11:24  voz baja (-6 dB)                        12/383   3.1% |      12/383   3.1%
+2026-11-30 11:14:34  voz fuerte que satura (+6 dB)           14/383   3.7% |      14/383   3.7%
+2026-11-30 11:14:34  
+2026-11-30 11:14:34  Transcripciones nuevas: 18 (el resto, de la cach├®: C:\Users\cacho\Desktop\linkgestion\pruebas\cache)
+2026-11-30 11:14:34  
+2026-11-30 11:14:34  Resultado en C:\Users\cacho\Desktop\linkgestion\pruebas\ablacion2_resultados.txt
+2026-11-30 11:14:34  ===== fin: ver pruebas\ablacion2_resultados.txt =====
+2026-11-30 11:14:35  [relevo] relevo terminado

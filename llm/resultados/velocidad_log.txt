@@ -1,0 +1,85 @@
+2026-11-30 11:22:01  ===== velocidad LLM: inicio =====
+2026-11-30 11:22:01  --- 1/3 llama.cpp (CPU, Vulkan, SYCL, OpenVINO) ---
+2026-11-30 11:22:01  modelo       motor / dispositivo         lectura   generación  tiempo
+2026-11-30 11:22:46  qwen2.5:3b   CPU 10 hilos               43.0 t/s     15.2 t/s     45s
+2026-11-30 11:23:29  qwen2.5:3b   CPU 12 hilos               43.1 t/s     17.6 t/s     42s
+2026-11-30 11:23:53  qwen2.5:3b   GPU (vulkan)              282.6 t/s     21.0 t/s     24s
+2026-11-30 11:24:07  qwen2.5:3b   GPU (sycl)             ERROR: ev[i].row_low, dev[i].row_high, src1_ncols, src1_padded_col_size, stream)): Exception caught in this line of code.
+2026-11-30 11:24:07    in function ggml_sycl_op_mul_mat at D:\a\llama.cpp\llama.cpp\ggml\src\ggml-sycl\ggm
+2026-11-30 11:25:46  qwen2.5:3b   GPU (OpenVINO)            340.7 t/s     14.9 t/s     98s
+2026-11-30 11:26:45  qwen3.5:4b   CPU 10 hilos               32.4 t/s     11.7 t/s     60s
+2026-11-30 11:27:41  qwen3.5:4b   CPU 12 hilos               35.3 t/s     11.8 t/s     56s
+2026-11-30 11:28:16  qwen3.5:4b   GPU (vulkan)              206.9 t/s     13.7 t/s     35s
+2026-11-30 11:28:33  qwen3.5:4b   GPU (sycl)             ERROR: ev[i].row_low, dev[i].row_high, src1_ncols, src1_padded_col_size, stream)): Exception caught in this line of code.
+2026-11-30 11:28:33    in function ggml_sycl_op_mul_mat at D:\a\llama.cpp\llama.cpp\ggml\src\ggml-sycl\ggm
+2026-11-30 11:31:32  qwen3.5:4b   GPU (OpenVINO)         ERROR:  equal dimension everywhere except on the concatenation axis (axis 3).
+2026-11-30 11:31:32  graph_compute: ggml_backend_sched_graph_compute_async failed with error -1
+2026-11-30 11:31:32  process_ubatch: failed to compute graph, compute sta
+2026-11-30 11:32:23  gemma4:e4b   CPU 10 hilos               48.7 t/s     10.4 t/s     51s
+2026-11-30 11:33:12  gemma4:e4b   CPU 12 hilos               54.4 t/s     10.4 t/s     49s
+2026-11-30 11:33:57  gemma4:e4b   GPU (vulkan)              302.5 t/s     12.5 t/s     45s
+2026-11-30 11:34:26  gemma4:e4b   GPU (sycl)             ERROR: ev[i].row_low, dev[i].row_high, src1_ncols, src1_padded_col_size, stream)): Exception caught in this line of code.
+2026-11-30 11:34:26    in function ggml_sycl_op_mul_mat at D:\a\llama.cpp\llama.cpp\ggml\src\ggml-sycl\ggm
+2026-11-30 11:41:34  gemma4:e4b   GPU (OpenVINO)            331.5 t/s      9.6 t/s    429s
+2026-11-30 11:41:34  --- 2/3 Ollama (CPU) ---
+2026-11-30 11:41:48  modelo         hilos   carga  prompt     lectura      genera   total  respuesta
+2026-11-30 11:41:48  Traceback (most recent call last):
+2026-11-30 11:41:48    File "C:\Users\cacho\Desktop\linkgestion\llm\pruebas\bench_ollama.py", line 82, in <module>
+2026-11-30 11:41:48      r = pedir(modelo, h)
+2026-11-30 11:41:48    File "C:\Users\cacho\Desktop\linkgestion\llm\pruebas\bench_ollama.py", line 51, in pedir
+2026-11-30 11:41:48      with urllib.request.urlopen(req, timeout=600) as r:
+2026-11-30 11:41:48           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2026-11-30 11:41:48    File "C:\Users\cacho\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 189, in urlopen
+2026-11-30 11:41:48      return opener.open(url, data, timeout)
+2026-11-30 11:41:48             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2026-11-30 11:41:48    File "C:\Users\cacho\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 495, in open
+2026-11-30 11:41:48      response = meth(req, response)
+2026-11-30 11:41:48    File "C:\Users\cacho\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 604, in http_response
+2026-11-30 11:41:48      response = self.parent.error(
+2026-11-30 11:41:48          'http', request, response, code, msg, hdrs)
+2026-11-30 11:41:48    File "C:\Users\cacho\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 533, in error
+2026-11-30 11:41:48      return self._call_chain(*args)
+2026-11-30 11:41:48             ~~~~~~~~~~~~~~~~^^^^^^^
+2026-11-30 11:41:48    File "C:\Users\cacho\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 466, in _call_chain
+2026-11-30 11:41:48      result = func(*args)
+2026-11-30 11:41:48    File "C:\Users\cacho\AppData\Local\Programs\Python\Python313\Lib\urllib\request.py", line 613, in http_error_default
+2026-11-30 11:41:48      raise HTTPError(req.full_url, code, msg, hdrs, fp)
+2026-11-30 11:41:48  urllib.error.HTTPError: HTTP Error 404: Not Found
+2026-11-30 11:41:48  --- 3/3 OpenVINO GenAI (CPU y GPU) ---
+2026-11-30 11:41:50  modelo                       disp.   carga 1er token      genera  respuesta
+2026-11-30 11:42:00  qwen3.5:4b (OpenVINO INT4)   CPU   ERROR: RuntimeError: Exception from src\inference\src\cpp\infer_request.cpp:80:
+2026-11-30 11:42:00  Check '::getPort(port, name, {_impl->get_inputs(), _impl->get_outputs()})' failed at src\inference\src\cpp\infer_request.cpp:80:
+2026-11-30 11:42:00  Port for ten
+2026-11-30 11:43:19  qwen3.5:4b (OpenVINO INT4)   GPU   ERROR: RuntimeError: Exception from src\inference\src\cpp\infer_request.cpp:80:
+2026-11-30 11:43:19  Check '::getPort(port, name, {_impl->get_inputs(), _impl->get_outputs()})' failed at src\inference\src\cpp\infer_request.cpp:80:
+2026-11-30 11:43:19  Port for ten
+2026-11-30 11:43:33  gemma4:e4b (OpenVINO INT4)   CPU   ERROR: RuntimeError: Expected closing parenthesis in call args at row 259, column 29:
+2026-11-30 11:43:33                              "chat_template: tool_calls[].function.arguments must be a "
+2026-11-30 11:43:33                              "JSON object (mappi
+2026-11-30 11:44:44  ===== velocidad LLM: inicio =====
+2026-11-30 11:44:44  ===== velocidad LLM: fin =====
+2026-11-30 11:47:34  ===== velocidad LLM: inicio (partes: 2 3) =====
+2026-11-30 11:47:34  ===== velocidad LLM: fin =====
+2026-11-30 11:48:11  ===== velocidad LLM: inicio (partes: 2, 3) =====
+2026-11-30 11:48:11  --- 2/3 Ollama (CPU) ---
+2026-11-30 11:48:40  modelo         hilos   carga  prompt     lectura      genera   total  respuesta
+2026-11-30 11:48:40  qwen2.5:3b        10    4.7s    318t  4695.8 t/s    15.6 t/s    2.6s  {"accion": "recordar", "contacto": "Jaim", "mensaje": "llego tarde mañana a las 
+2026-11-30 11:49:01  qwen2.5:3b        12    3.9s    318t  3613.0 t/s    16.7 t/s    2.5s  {"accion": "recordar", "contacto": "Jaim", "mensaje": "llego tarde mañana a las 
+2026-11-30 11:50:08  ===== velocidad LLM: inicio (partes: 2, 3) =====
+2026-11-30 11:50:08  --- 2/3 Ollama (CPU) ---
+2026-11-30 11:50:15  modelo       hilos caso           leídos     lectura      genera   total  respuesta
+2026-11-30 11:50:39  qwen2.5:3b      10 frío             318t    44.9 t/s    14.7 t/s   13.8s  {"accion": "recordar", "contacto": "Jaim", "mensaje": "llego tarde mañ
+2026-11-30 11:50:39  qwen2.5:3b      10 comando nuevo    313t   489.4 t/s    14.0 t/s    3.1s  {"accion": "silenciar", "contacto": "grupo Industrial Frigochaco", "me
+2026-11-30 11:51:04  qwen2.5:3b      12 frío             318t    47.3 t/s    11.5 t/s   14.4s  {"accion": "recordar", "contacto": "Jaim", "mensaje": "llego tarde mañ
+2026-11-30 11:51:04  qwen2.5:3b      12 comando nuevo    316t   445.8 t/s    13.3 t/s    3.4s  {"accion": "mandar_mensaje", "contacto": "Pao", "mensaje": "salgo en c
+2026-11-30 11:52:00  qwen3.5:4b      10 frío             292t    33.6 t/s    10.3 t/s   19.0s  {"accion": "recordar", "contacto": "Jaim", "mensaje": "mañana llego ta
+2026-11-30 11:52:00  qwen3.5:4b      10 comando nuevo    290t    33.1 t/s    10.3 t/s   12.1s  {"accion": "mandar_mensaje", "contacto": "Pao", "mensaje": "salo en ci
+2026-11-30 11:52:52  qwen3.5:4b      12 frío             292t    37.6 t/s     9.3 t/s   18.3s  {"accion": "recordar", "contacto": "Jaim", "mensaje": "mañana llego ta
+2026-11-30 11:52:52  qwen3.5:4b      12 comando nuevo    290t    37.3 t/s     9.5 t/s   11.4s  {"accion": "mandar_mensaje", "contacto": "Pao", "mensaje": "salo en ci
+2026-11-30 11:53:43  gemma4:e4b      10 frío             277t    48.9 t/s    12.1 t/s   27.1s  {"accion": "recordar", "contacto": "Jaim", "mensaje": "mañana llego ta
+2026-11-30 11:53:43  gemma4:e4b      10 comando nuevo    274t    48.9 t/s    14.3 t/s    7.9s  {"accion": "mandar_mensaje", "contacto": "Pao", "mensaje": "salgo en c
+2026-11-30 11:54:30  gemma4:e4b      12 frío             277t    55.1 t/s    13.3 t/s   23.5s  {"accion": "recordar", "contacto": "Jaim", "mensaje": "mañana llego ta
+2026-11-30 11:54:30  gemma4:e4b      12 comando nuevo    274t    54.0 t/s    13.3 t/s    7.5s  {"accion": "mandar_mensaje", "contacto": "Pao", "mensaje": "salgo en c
+2026-11-30 11:54:30  --- 3/3 OpenVINO GenAI (CPU y GPU) ---
+2026-11-30 11:54:32  modelo                       disp.   carga 1er token      genera  respuesta
+2026-11-30 11:56:41  qwen3.5:4b (OpenVINO INT4)   CPU     10.0s    18.40s     6.1 t/s  '<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   **Role'
